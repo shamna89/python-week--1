@@ -18,7 +18,7 @@ from turtle import *
 speed(0)
 bgcolor('black')
 
-colors = ['orange', 'white']
+ colors = ['orange', 'white']
 
 hideturtle()
 
@@ -45,3 +45,135 @@ print("divide:",num1 / num2)
 # ////////////
 for i in range(6,0,-1):
     print("*" *i)
+# ///////////////////////
+    students = []
+
+
+def add():
+    name = input("Enter student name: ")
+    mark1 = int(input("Enter mark1: "))
+    mark2 = int(input("Enter mark2: "))
+
+    avg = (mark1 + mark2) / 2
+
+    students.append([name, avg])
+
+    print("Student added successfully!\n")
+
+
+def stud_info():
+    print("Student Details:")
+
+    for s in students:
+        print("Name:", s[0], "| Average:", s[1])
+
+  
+def menu():
+    while True:
+        print("\n1. Add Student")
+        print("2. Show Students")
+        print("3. Exit")
+
+        choice = int(input("Enter your choice: "))
+
+        if choice == 1:
+            add()
+
+        elif choice == 2:
+            stud_info()
+
+        elif choice == 3:
+            print("Goodbye!")
+            break
+
+        else:
+            print("Invalid choice, try again")
+
+
+menu()
+
+//////////////
+#with inbuilt function
+
+mark = [89, 67, 89, 78, 34, 78, 23, 90, 98, 76]
+
+total_students = len(mark)
+print("Total students:", total_students)
+
+total_mark = sum(mark)
+print("total mark:", total_mark)
+
+average = total_mark / total_students
+print("average mark:", average)
+
+highest = max(mark)
+lowest = min(mark)
+
+print("Highest mark:", highest)
+print("Lowest mark:", lowest)
+
+ascending = sorted(mark)
+descending = sorted(mark, reverse=True)
+
+print("mark in ascending order:", ascending)
+print("mark in descending order:", descending)
+
+print("Data type of mark:", type(mark))
+for m in mark:
+    if m >= 80:
+        grade = "A+"
+    elif m >= 70:
+        grade = "A"
+    elif m >= 60:
+        grade = "B"
+    elif m >= 50:
+        grade = "C"
+
+# //////////////////////////////////
+class Library:
+    books = []
+
+    def add_book(self, book, author, stock):
+        self.books.append(dict(name=book, author=author, stock=stock))
+
+    def show_all(self):
+        for i in self.books:
+            print("Book:", i['name'])
+            print("Author:", i['author'])
+            print("Stock:", i['stock'])
+            print ("_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _")
+
+
+class Take_book(Library):
+    def __init__(self, book):
+        for i in self.books:
+            if i['name'] == book:
+                i['stock'] -= 1
+
+    def return_book(self, book):
+        for i in self.books:
+            if i['name'] == book:
+                i['stock'] += 1
+
+
+lib = Library()
+
+lib.add_book("Harry Potter and the Sorcerer's Stone", "J. K. Rowling", 12)
+lib.add_book("The Fault in Our Stars", "John Green", 15)
+lib.add_book("Catching Fire (The Hunger Games, #2)", "Suzanne Collins", 5)
+lib.add_book("Freakonomics", "Stephen J. Dubner, Steven D. Levitt", 7)
+lib.add_book("Harry Potter and the Chamber of Secrets (Harry Potter, #2)", "J.K. Rowling", 20)
+
+p1 = Take_book("Harry Potter and the Sorcerer's Stone")
+p2 = Take_book("Catching Fire (The Hunger Games, #2)")
+p4 = Take_book("Harry Potter and the Sorcerer's Stone")
+p1.return_book("Harry Potter and the Sorcerer's Stone")
+p3 = Take_book("Catching Fire (The Hunger Games, #2)")
+p1 = Take_book("Freakonomics")
+p1.return_book("Freakonomics")
+
+
+
+lib.show_all()
+
+
