@@ -176,4 +176,20 @@ p1.return_book("Freakonomics")
 
 lib.show_all()
 
+////////////////////////////
 
+correct_password = "python123"
+attempt = 0 #User ethra times wrong password enter cheythu ennu count cheyyan aanu.
+
+while attempt < 3:  #attempt < 3 means attempt 3-il kuravayirikkumbol loop execute cheyyanam.
+    password = input("Enter your password")
+
+    if password == correct_password:
+        print("Login Successfully")
+        break
+    else:
+        print("Incorrect password! Try again")
+        attempt += 1  # (attempt = attempt + 1)Oro wrong password enter cheyyumbol attempt value 1 increase aakum.
+
+else:
+    print("Too many attempts! Account locked")
